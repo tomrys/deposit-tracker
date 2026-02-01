@@ -145,8 +145,12 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
             <div class="modal-header"><h5 class="modal-title" data-i18n="log_items">Log Items</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 <ul class="nav nav-pills nav-fill mb-3">
-                    <li class="nav-item"><a class="nav-link active" id="tab-purchase" href="#" onclick="setOrigin('purchase')" data-i18n="purchase">Purchase</a></li>
-                    <li class="nav-item"><a class="nav-link" id="tab-found" href="#" onclick="setOrigin('found')" data-i18n="found">Found</a></li>
+                    <li class="nav-item">
+                        <button class="nav-link active" id="tab-purchase" type="button" onclick="setOrigin('purchase')" data-i18n="purchase">Purchase</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="tab-found" type="button" onclick="setOrigin('found')" data-i18n="found">Found</button>
+                    </li>
                 </ul>
                 <input type="hidden" id="inputOrigin" value="purchase">
                 <div class="mb-3"><label class="form-label" data-i18n="bulk_date">Date</label><input type="date" class="form-control" id="inputDate"></div>

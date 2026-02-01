@@ -239,7 +239,8 @@ async function fetchHistory() {
     const tbody = document.getElementById('history-list');
     tbody.innerHTML = items.length === 0 ? `<tr><td colspan="5" class="text-center p-3 text-muted">${t('no_history')}</td></tr>` : '';
     items.forEach(i => {
-        const status = (i.status === 'returned' ? t('returned') : (i.status === 'lost' ? t('bulk_lost') : 'Pending'));
+        const statusMap = { 'returned': t('returned'), 'lost': t('bulk_lost'), 'pending': 'Pending' };
+        const status = statusMap[i.status] || i.status;
         tbody.innerHTML += `<tr><td class="ps-3">${i.type}</td><td><span class="badge ${i.status === 'returned' ? 'bg-success' : 'bg-danger'}">${status}</span></td><td>${new Date(i.purchase_date).toLocaleDateString('pl-PL')}</td><td>${new Date(i.return_date).toLocaleDateString('pl-PL')}</td><td class="text-end pe-3">${parseFloat(i.amount).toFixed(2)}</td></tr>`;
     });
 }
@@ -251,6 +252,21 @@ function updatePriceDisplay() {
     }
 }
 document.getElementById('inputType').addEventListener('change', updatePriceDisplay);
+
+// Robust setOrigin function
+function setOrigin(origin) {
+    document.getElementById('inputOrigin').value = origin;
+    const p = document.getElementById('tab-purchase');
+    const f = document.getElementById('tab-found');
+    
+    if(origin === 'purchase') {
+        p.classList.add('active');
+        f.classList.remove('active');
+    } else {
+        p.classList.remove('active');
+        f.classList.add('active');
+    }
+}
 
 // Initial Load
 fetchTypes().then(() => setLanguage(curLang));
